@@ -41,6 +41,17 @@
   </div>
   {{ end }}
 
+  {{ if eq $item.Type "publication" }}
+  {{ if ($item.Params.publication_types) and (ne (index $item.Params.publication_types 0) "0") }}
+  <div class="article-metadata">
+    {{ $pub_types := partial "functions/get_pub_types" $ }}
+    {{ range $index, $pubtype := $item.Params.publication_types }}
+    <span>{{ index $pub_types (int .) }}</span>
+    {{ end }}
+  </div>
+  {{ end }}
+  {{ end }}
+
   {{ if and $show_authors $item.Params.authors }}
   <div class="article-metadata">
     {{ partial "page_metadata_authors" $item }}

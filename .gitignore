@@ -5,6 +5,11 @@
 resources/
 public/
 
+# Python
+env/
+venv/
+.venv/
+
 content/publication/*/
 
 .hugo_build.lock
